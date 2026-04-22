@@ -1,6 +1,12 @@
 import type { ApplicationsRepository } from './applications.repository.ts';
 import type { Application } from './applications.types.ts';
 
+/**
+ * In-memory applications repository used in tests.
+ *
+ * This fake implementation satisfies the repository contract without relying
+ * on external infrastructure, which keeps service tests fast and deterministic.
+ */
 export class FakeApplicationsRepository implements ApplicationsRepository {
   private data: Application[] = [];
 
